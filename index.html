@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maaso… Will You Be My Valentine? 💌</title>
+  <meta name="theme-color" content="#0b2a2a" />
+  <style>
+    :root{
+      /* Navy green + white (soft romantic) */
+      --bg1:#061c1c;
+      --bg2:#0b2a2a;
+      --paper:#ffffff;
+      --ink:#0b1a1a;
+      --muted:#294949;
+      --accent:#0f8a7a;
+      --accent2:#0b5b54;
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --radius: 22px;
+      --max: 980px;
+      --font: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1000px 700px at 15% 20%, rgba(15,138,122,.22), transparent 55%),
+        radial-gradient(900px 650px at 85% 25%, rgba(255,255,255,.08), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      color:#fff;
+      overflow-x:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+      font-family: var(--sans);
+      position:relative;
+    }
+
+    /* Floating soft hearts in background */
+    .bg-hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.35;
+      filter: blur(.1px);
+    }
+
+    .wrap{
+      width:min(var(--max), 100%);
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+      z-index:2;
+    }
+    @media (max-width: 900px){
+      .wrap{grid-template-columns:1fr}
+    }
+
+    .card{
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Love letter paper */
+    .letter{
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: calc(var(--radius) - 2px);
+      margin: 14px;
+      padding: 22px 22px 18px;
+      position:relative;
+      box-shadow: 0 14px 40px rgba(0,0,0,.18);
+      font-family: var(--font);
+    }
+
+    .letter:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius: inherit;
+      background:
+        radial-gradient(120px 90px at 18% 18%, rgba(15,138,122,.18), transparent 60%),
+        radial-gradient(120px 90px at 82% 22%, rgba(11,91,84,.14), transparent 60%);
+      pointer-events:none;
+    }
+
+    .seal{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-family: var(--sans);
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing:.2px;
+      background: rgba(15,138,122,.10);
+      border: 1px solid rgba(15,138,122,.22);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(15,138,122,.12);
+    }
+
+    h1{
+      margin:14px 0 8px;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height:1.03;
+      letter-spacing:-.5px;
+    }
+    .to{
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-weight: 800;
+    }
+
+    .sub{
+      margin: 0 0 14px;
+      color: #365d5d;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height:1.55;
+    }
+
+    .body{
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.75;
+      color: #0b1a1a;
+    }
+    .body em{color:#0b5b54;font-style:normal;font-weight:800}
+    .sig{
+      margin-top: 16px;
+      font-size: 17px;
+      color: #0b1a1a;
+    }
+    .sig strong{
+      font-family: var(--sans);
+      letter-spacing:.2px;
+    }
+
+    .btns{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top: 18px;
+      align-items:center;
+      position:relative;
+      font-family: var(--sans);
+    }
+
+    button{
+      border:0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-weight:800;
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+      user-select:none;
+      white-space:nowrap;
+      font-family: var(--sans);
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+
+    .yes{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #ffffff;
+      box-shadow: 0 12px 26px rgba(15,138,122,.28);
+    }
+    .yes:hover{ filter: brightness(1.05); }
+
+    .no{
+      background: rgba(11,26,26,.06);
+      color: #0b1a1a;
+      border: 1px solid rgba(11,26,26,.18);
+    }
+    .no:hover{ filter: brightness(1.03); }
+
+    .hint{
+      margin-top: 10px;
+      font-family: var(--sans);
+      color: #3b6666;
+      font-size: 13px;
+    }
+
+    /* Right panel */
+    .side{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      justify-content:space-between;
+    }
+
+    .mini{
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      padding: 14px;
+      color: rgba(255,255,255,.92);
+      font-family: var(--sans);
+    }
+
+    .mini h3{
+      margin:0 0 8px;
+      font-size: 15px;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .mini p{
+      margin:0;
+      color: rgba(255,255,255,.80);
+      line-height:1.55;
+      font-size: 13px;
+    }
+
+    .controls{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255,255,255,.20);
+    }
+
+    .smallbtn{
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      color: #fff;
+      cursor:pointer;
+      font-weight:800;
+      font-family: var(--sans);
+    }
+    .smallbtn:hover{ filter: brightness(1.05); }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      color: rgba(255,255,255,.90);
+      font-size: 12px;
+      font-family: var(--sans);
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.56);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:9998;
+    }
+    .modal.show{ display:flex; }
+
+    .modal-card{
+      width:min(720px, 100%);
+      border-radius: 22px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      overflow:hidden;
+    }
+    .modal-inner{
+      background: #ffffff;
+      color: #0b1a1a;
+      margin: 14px;
+      border-radius: 18px;
+      padding: 18px;
+      font-family: var(--sans);
+      text-align:center;
+      position:relative;
+    }
+    .modal-inner h2{
+      margin: 6px 0 8px;
+      font-size: clamp(22px, 3vw, 34px);
+      letter-spacing:-.3px;
+    }
+    .modal-inner p{
+      margin: 0 0 14px;
+      color:#274747;
+      line-height:1.55;
+      font-size: 15px;
+    }
+    .modal-actions{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+
+    /* Celebration overlays */
+    canvas#fx{
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      pointer-events:none;
+    }
+
+    /* Pop heart particle */
+    .pheart{
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      background: linear-gradient(135deg, #ffffff, rgba(15,138,122,.95));
+      opacity: .95;
+      pointer-events:none;
+      border-radius: 2px;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.25));
+      z-index: 9999;
+    }
+    .pheart::before,.pheart::after{
+      content:"";
+      position:absolute;
+      width: 14px;height: 14px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .pheart::before{ left:-7px; top:0; }
+    .pheart::after{ top:-7px; left:0; }
+
+    /* Mobile no button safety */
+    #noBtn{ touch-action: manipulation; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto}
+    }
+  </style>
+</head>
+<body>
+  <svg class="bg-hearts" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="gh" x1="0" x2="1">
+        <stop offset="0" stop-color="#0f8a7a" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".28"/>
+      </linearGradient>
+    </defs>
+    <!-- subtle giant heart shapes -->
+    <path d="M50 76 C20 56, 8 40, 18 28 C28 16, 44 22, 50 32 C56 22, 72 16, 82 28 C92 40, 80 56, 50 76Z"
+      fill="url(#gh)" opacity=".25" transform="translate(-18,0) scale(1.2)"/>
+    <path d="M50 76 C20 56, 8 40, 18 28 C28 16, 44 22, 50 32 C56 22, 72 16, 82 28 C92 40, 80 56, 50 76Z"
+      fill="url(#gh)" opacity=".18" transform="translate(30,-10) scale(1.05)"/>
+  </svg>
+
+  <canvas id="fx"></canvas>
+
+  <main class="wrap">
+    <!-- LETTER -->
+    <section class="card">
+      <div class="letter">
+        <div class="seal"><span class="dot"></span> Love letter delivery 💌</div>
+
+        <h1>Maaso… <span class="to">will you be my Valentine?</span> 💚🤍</h1>
+        <p class="sub">From <strong>Fenty</strong> • written with soft hands and serious feelings 😌</p>
+
+        <p class="body">
+          <span style="font-family:var(--sans);font-weight:800;color:#0b5b54;">My Maaso</span> 💖,
+          <br/><br/>
+          <em>Thanks to you, I smile a little more, laugh a little harder, and cry a little less.</em>
+          I am so lucky to have you in my life 🥺✨
+          <br/><br/>
+          So… let me ask proper: will you be my Valentine? 🌹💘
+        </p>
+
+        <div class="sig">
+          Yours, always 🫶🏽<br/>
+          <strong>— Fenty</strong>
+        </div>
+
+        <div class="btns" id="btnRow">
+          <button class="yes" id="yesBtn">Yes 💍😍</button>
+          <button class="no" id="noBtn" type="button">No 😭</button>
+        </div>
+
+        <div class="hint" id="hint">If you try press “No”… it might start moving like it owes someone money 👀</div>
+      </div>
+    </section>
+
+    <!-- SIDE -->
+    <aside class="card side">
+      <div class="mini">
+        <h3>🎶 Background music</h3>
+        <p>
+          Hit <strong>Play</strong> once (browsers need a user tap). After that it stays on while you vibe.
+        </p>
+        <div class="controls">
+          <button class="smallbtn" id="musicBtn">Play ▶</button>
+          <span class="pill" id="musicState">Muted by default</span>
+        </div>
+      </div>
+
+      <div class="mini">
+        <h3>💘 Valentine chaos</h3>
+        <p>
+          Hearts ✅ Confetti ✅ Fireworks ✅
+          <br/>When she taps <strong>Yes</strong> it goes full movie ending 🎆✨
+        </p>
+      </div>
+
+      <div class="mini">
+        <h3>🌐 GitHub Pages</h3>
+        <p>
+          Save this file as <strong>index.html</strong>, push to a repo, enable Pages — and you’ve got a share link.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- “Are you sure?” modal -->
+  <div class="modal" id="sureModal" role="dialog" aria-modal="true" aria-labelledby="sureTitle">
+    <div class="modal-card">
+      <div class="modal-inner">
+        <div id="sureEmoji" style="font-size:40px">🥺</div>
+        <h2 id="sureTitle">Are you sure, Maaso?</h2>
+        <p id="sureText">Don’t do man like that 😭💔</p>
+        <div class="modal-actions">
+          <button class="yes" id="switchToYes">Okay yes 💚</button>
+          <button class="no" id="tryNoAgain" type="button">Still no 🙅🏽‍♀️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final YES modal -->
+  <div class="modal" id="yesModal" role="dialog" aria-modal="true" aria-labelledby="yesTitle">
+    <div class="modal-card">
+      <div class="modal-inner">
+        <div style="font-size:44px">💚💌</div>
+        <h2 id="yesTitle">Ayyyy we locked in 😌💍</h2>
+        <p id="yesText">Maaso said YES. That’s my whole heart right there 🫶🏽✨</p>
+        <div class="modal-actions">
+          <button class="yes" id="celebrateBtn">Celebrate 🎆</button>
+          <button class="no" id="closeYes" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio: replace src with your mp3 file path (recommended) -->
+  <audio id="bgm" preload="auto" loop>
+    <!-- Put a file named music.mp3 in the same repo folder OR change this to your file -->
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // ====== SETTINGS ======
+    const CONFIG = {
+      toName: "Maaso",
+      fromName: "Fenty",
+      // No button behavior
+      noDodge: true,
+      dodgeLevel: 4, // 1 mild → 5 wild
+      // “Are you sure?” screens (cycle)
+      sureScreens: [
+        { emoji:"🥺", title:"Are you sure, Maaso?", text:"Don’t do man like that 😭💔" },
+        { emoji:"😳", title:"Like… 100% sure?", text:"Fenty’s heart is doing backflips rn 🫠💘" },
+        { emoji:"🙄", title:"Nah be serious 😭", text:"The “No” is looking mad suspicious… 👀" },
+        { emoji:"🤏🏽", title:"Just a tiny yes?", text:"Even a small yes will do 😌🫶🏽" },
+        { emoji:"😤", title:"Last chance fam", text:"Say yes and we run the Valentine ting properly 💚✨" },
+        { emoji:"🧎🏽‍♂️", title:"I’m on my knees fr", text:"Maaso pleaseeee 😭💌" }
+      ],
+      // Celebration duration (ms)
+      celebrateMs: 5200
+    };
+
+    // ====== ELEMENTS ======
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const hint = document.getElementById("hint");
+
+    const sureModal = document.getElementById("sureModal");
+    const sureEmoji = document.getElementById("sureEmoji");
+    const sureTitle = document.getElementById("sureTitle");
+    const sureText  = document.getElementById("sureText");
+    const switchToYes = document.getElementById("switchToYes");
+    const tryNoAgain  = document.getElementById("tryNoAgain");
+
+    const yesModal = document.getElementById("yesModal");
+    const celebrateBtn = document.getElementById("celebrateBtn");
+    const closeYes = document.getElementById("closeYes");
+
+    const musicBtn = document.getElementById("musicBtn");
+    const musicState = document.getElementById("musicState");
+    const bgm = document.getElementById("bgm");
+
+    // ====== MUSIC (requires user gesture) ======
+    let musicOn = false;
+    async function toggleMusic(){
+      try{
+        if(!musicOn){
+          await bgm.play();
+          musicOn = true;
+          musicBtn.textContent = "Pause ⏸";
+          musicState.textContent = "Playing 🎶";
+        }else{
+          bgm.pause();
+          musicOn = false;
+          musicBtn.textContent = "Play ▶";
+          musicState.textContent = "Paused";
+        }
+      }catch(e){
+        musicState.textContent = "Add music.mp3 to repo";
+      }
+    }
+    musicBtn.addEventListener("click", toggleMusic);
+
+    // Also try to start music on first meaningful tap
+    let firstTap = true;
+    function tryAutoStartMusic(){
+      if(!firstTap) return;
+      firstTap = false;
+      toggleMusic();
+      window.removeEventListener("pointerdown", tryAutoStartMusic);
+    }
+    window.addEventListener("pointerdown", tryAutoStartMusic);
+
+    // ====== HEART PARTICLES ======
+    function spawnHeart(x, y){
+      const h = document.createElement("div");
+      h.className = "pheart";
+      document.body.appendChild(h);
+
+      const drift = (Math.random()*160) - 80;
+      const lift = 220 + Math.random()*260;
+      const dur = 900 + Math.random()*900;
+
+      h.style.left = x + "px";
+      h.style.top = y + "px";
+      h.style.transform = `translate(-50%, -50%) rotate(45deg) scale(${0.8 + Math.random()*1.0})`;
+
+      const start = performance.now();
+      (function tick(t){
+        const p = Math.min(1, (t - start) / dur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        h.style.left = (x + drift * ease) + "px";
+        h.style.top  = (y - lift * ease) + "px";
+        h.style.opacity = (1 - p).toFixed(2);
+        if(p < 1) requestAnimationFrame(tick);
+        else h.remove();
+      })(start);
+    }
+
+    function burstHeartsFrom(el, count=18){
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width/2;
+      const cy = r.top + r.height/2;
+      for(let i=0;i<count;i++){
+        spawnHeart(cx + (Math.random()*48-24), cy + (Math.random()*36-18));
+      }
+    }
+
+    // ====== “NO” DODGE ======
+    function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+    function moveNoButton(){
+      const pad = 14;
+      const b = noBtn.getBoundingClientRect();
+      const maxX = window.innerWidth - b.width - pad;
+      const maxY = window.innerHeight - b.height - pad;
+
+      const range = 120 + (CONFIG.dodgeLevel * 70);
+      let nx = b.left + (Math.random()*range - range/2);
+      let ny = b.top  + (Math.random()*range - range/2);
+
+      nx = clamp(nx, pad, maxX);
+      ny = clamp(ny, pad, maxY);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = nx + "px";
+      noBtn.style.top  = ny + "px";
+
+      hint.textContent = "No button said “catch me if you can” 😭🏃🏽‍♂️💨";
+    }
+
+    if(CONFIG.noDodge){
+      noBtn.addEventListener("mouseenter", moveNoButton);
+      noBtn.addEventListener("pointerdown", (e)=>{ e.preventDefault(); moveNoButton(); }, {passive:false});
+      noBtn.addEventListener("click", (e)=>{ e.preventDefault(); moveNoButton(); openSureModal(); });
+    }else{
+      noBtn.addEventListener("click", openSureModal);
+    }
+
+    // ====== “ARE YOU SURE?” SCREENS ======
+    let sureIndex = 0;
+
+    function openSureModal(){
+      const s = CONFIG.sureScreens[sureIndex % CONFIG.sureScreens.length];
+      sureEmoji.textContent = s.emoji;
+      sureTitle.textContent = s.title;
+      sureText.textContent  = s.text;
+      sureModal.classList.add("show");
+      sureIndex++;
+    }
+    function closeSureModal(){
+      sureModal.classList.remove("show");
+    }
+
+    tryNoAgain.addEventListener("click", ()=>{
+      // escalate, and also dodge again
+      closeSureModal();
+      setTimeout(()=>{ openSureModal(); }, 80);
+      setTimeout(()=>{ moveNoButton(); }, 60);
+    });
+
+    switchToYes.addEventListener("click", ()=>{
+      closeSureModal();
+      handleYes();
+    });
+
+    sureModal.addEventListener("click", (e)=>{
+      if(e.target === sureModal) closeSureModal();
+    });
+
+    // ====== YES FLOW ======
+    function openYesModal(){
+      yesModal.classList.add("show");
+    }
+    function closeYesModal(){
+      yesModal.classList.remove("show");
+    }
+    closeYes.addEventListener("click", closeYesModal);
+    yesModal.addEventListener("click", (e)=>{ if(e.target === yesModal) closeYesModal(); });
+
+    yesBtn.addEventListener("click", handleYes);
+
+    function handleYes(){
+      burstHeartsFrom(yesBtn, 22);
+      openYesModal();
+      startCelebration(CONFIG.celebrateMs);
+    }
+
+    celebrateBtn.addEventListener("click", ()=>{
+      burstHeartsFrom(celebrateBtn, 26);
+      startCelebration(CONFIG.celebrateMs);
+    });
+
+    // ====== CONFETTI + FIREWORKS CANVAS ======
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d", { alpha: true });
+
+    function resize(){
+      canvas.width = Math.floor(window.innerWidth * devicePixelRatio);
+      canvas.height = Math.floor(window.innerHeight * devicePixelRatio);
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    let animId = null;
+    let stopAt = 0;
+
+    const confetti = [];
+    const fireworks = [];
+
+    function rand(min, max){ return min + Math.random()*(max-min); }
+
+    function addConfetti(n=120){
+      for(let i=0;i<n;i++){
+        confetti.push({
+          x: rand(0, window.innerWidth),
+          y: rand(-40, window.innerHeight*0.2),
+          vx: rand(-1.4, 1.4),
+          vy: rand(2.2, 5.6),
+          w: rand(4, 8),
+          h: rand(8, 14),
+          r: rand(0, Math.PI),
+          vr: rand(-0.18, 0.18),
+          a: rand(0.6, 0.95),
+          kind: Math.random() < 0.22 ? "heart" : "rect"
+        });
+      }
+    }
+
+    function addFireworkBurst(){
+      const cx = rand(window.innerWidth*0.15, window.innerWidth*0.85);
+      const cy = rand(window.innerHeight*0.15, window.innerHeight*0.45);
+      const sparks = [];
+      const count = Math.floor(rand(18, 34));
+      for(let i=0;i<count;i++){
+        const ang = rand(0, Math.PI*2);
+        const spd = rand(2.2, 5.6);
+        sparks.push({
+          x: cx, y: cy,
+          vx: Math.cos(ang)*spd,
+          vy: Math.sin(ang)*spd,
+          life: rand(28, 52),
+          ttl: 0,
+          a: rand(0.65, 1)
+        });
+      }
+      fireworks.push({ sparks });
+    }
+
+    function drawHeart(x,y,size){
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(Math.PI/4);
+      ctx.globalAlpha *= 0.9;
+      ctx.fillRect(-size/2, -size/2, size, size);
+      ctx.beginPath();
+      ctx.arc(-size/2, 0, size/2, 0, Math.PI*2);
+      ctx.arc(0, -size/2, size/2, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function tickFX(){
+      const now = performance.now();
+      ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+
+      // Confetti
+      for(let i=confetti.length-1;i>=0;i--){
+        const p = confetti[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.r += p.vr;
+
+        // soft wind
+        p.vx += rand(-0.03, 0.03);
+        p.vx = clamp(p.vx, -2, 2);
+
+        ctx.save();
+        ctx.globalAlpha = p.a;
+
+        // Navy-green + white palette only
+        const isWhite = Math.random() < 0.55;
+        ctx.fillStyle = isWhite ? "rgba(255,255,255,.92)" : "rgba(15,138,122,.92)";
+
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+
+        if(p.kind === "heart"){
+          drawHeart(0,0, p.w + 6);
+        }else{
+          ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        }
+
+        ctx.restore();
+
+        if(p.y > window.innerHeight + 40) confetti.splice(i,1);
+      }
+
+      // Fireworks
+      for(let f=fireworks.length-1; f>=0; f--){
+        const fw = fireworks[f];
+        for(let s=fw.sparks.length-1; s>=0; s--){
+          const sp = fw.sparks[s];
+          sp.ttl++;
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vx *= 0.98;
+          sp.vy = sp.vy*0.98 + 0.02; // slight gravity
+
+          const fade = 1 - (sp.ttl / sp.life);
+          ctx.save();
+          ctx.globalAlpha = sp.a * Math.max(0, fade);
+
+          ctx.fillStyle = (s % 2 === 0)
+            ? "rgba(255,255,255,.95)"
+            : "rgba(15,138,122,.95)";
+
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 2.2, 0, Math.PI*2);
+          ctx.fill();
+          ctx.restore();
+
+          if(sp.ttl >= sp.life) fw.sparks.splice(s,1);
+        }
+        if(fw.sparks.length === 0) fireworks.splice(f,1);
+      }
+
+      // stop condition
+      if(now < stopAt || confetti.length > 0 || fireworks.length > 0){
+        animId = requestAnimationFrame(tickFX);
+      }else{
+        animId = null;
+      }
+    }
+
+    function startCelebration(durationMs){
+      // burst some hearts near center too
+      const cx = window.innerWidth/2, cy = window.innerHeight/2;
+      for(let i=0;i<14;i++) spawnHeart(cx + rand(-30,30), cy + rand(-20,20));
+
+      addConfetti(160);
+      addFireworkBurst();
+      setTimeout(addFireworkBurst, 450);
+      setTimeout(addFireworkBurst, 900);
+      setTimeout(addFireworkBurst, 1450);
+
+      stopAt = performance.now() + durationMs;
+
+      if(!animId) tickFX();
+    }
+
+    // Small heart trail on pointer move (light)
+    let lastTrail = 0;
+    window.addEventListener("pointermove", (e)=>{
+      const t = performance.now();
+      if(t - lastTrail < 70) return;
+      lastTrail = t;
+      if(Math.random() < 0.55) spawnHeart(e.clientX, e.clientY);
+    });
+  </script>
+</body>
+</html>
